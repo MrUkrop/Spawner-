@@ -31,3 +31,4 @@ jobs:
           name: SpawnerShop-JAR
           path: target/SpawnerShop-*.jar
           if-no-files-found: error
+          
