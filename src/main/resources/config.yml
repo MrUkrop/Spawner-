@@ -1,0 +1,14 @@
+spawner_price: 100000
+pickaxe_price: 100000
+mob_kill_reward: 1000
+
+mobs:
+  - ZOMBIE
+  - SKELETON
+  - CREEPER
+  - SPIDER
+  - BLAZE
+  - ENDERMAN
+  - PIG
+  - COW
+  - CHICKEN
