@@ -1,20 +1,12 @@
 package com.example.spawnershop;
 
-import com.sk89q.worldedit.bukkit.BukkitAdapter;
-import com.sk89q.worldguard.LocalPlayer;
-import com.sk89q.worldguard.WorldGuard;
-import com.sk89q.worldguard.bukkit.WorldGuardPlugin;
-import com.sk89q.worldguard.protection.flags.Flags;
-import com.sk89q.worldguard.protection.regions.RegionContainer;
-import com.sk89q.worldguard.protection.regions.RegionQuery;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
-import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
-import org.bukkit.block.Spawner;
+import org.bukkit.block.CreatureSpawner;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -43,15 +35,9 @@ public class SpawnerListener implements Listener {
 
         Block block = event.getBlockPlaced();
 
-        if (!canBuild(event.getPlayer(), block.getLocation())) {
-            event.setCancelled(true);
-            event.getPlayer().sendMessage(Component.text("Вы не можете ставить спавнеры в чужом регионе!", NamedTextColor.RED));
-            return;
-        }
-
         Bukkit.getScheduler().runTask(plugin, () -> {
             BlockState state = block.getState();
-            if (state instanceof Spawner spawner) {
+            if (state instanceof CreatureSpawner spawner) {
                 if (spawner.getSpawnedType() != type) {
                     spawner.setSpawnedType(type);
                     spawner.update(true, false);
@@ -95,7 +81,7 @@ public class SpawnerListener implements Listener {
 
         EntityType type = EntityType.PIG;
         BlockState state = block.getState();
-        if (state instanceof Spawner spawner && spawner.getSpawnedType() != null) {
+        if (state instanceof CreatureSpawner spawner && spawner.getSpawnedType() != null) {
             type = spawner.getSpawnedType();
         }
 
@@ -104,16 +90,5 @@ public class SpawnerListener implements Listener {
                 plugin.getItemManager().createSpawner(type, 0));
 
         event.getPlayer().sendMessage(Component.text("Спавнер добыт!", NamedTextColor.GREEN));
-    }
-
-    private boolean canBuild(Player player, Location location) {
-        if (Bukkit.getPluginManager().getPlugin("WorldGuard") == null) return true;
-
-        com.sk89q.worldedit.util.Location loc = BukkitAdapter.adapt(location);
-        RegionContainer container = WorldGuard.getInstance().getPlatform().getRegionContainer();
-        RegionQuery query = container.createQuery();
-        LocalPlayer localPlayer = WorldGuardPlugin.inst().wrapPlayer(player);
-
-        return query.testBuild(loc, localPlayer, Flags.BLOCK_PLACE);
     }
 }
