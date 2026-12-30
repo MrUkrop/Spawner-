@@ -3,8 +3,7 @@ version: 1.0.0
 main: com.example.spawnershop.SpawnerShopPlugin
 api-version: '1.21'
 author: You
-depend: [Vault]
-softdepend: [WorldGuard]
+depend: [PlayerPoints]
 commands:
   spawnershop:
     description: Открыть магазин спавнеров
