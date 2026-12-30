@@ -1,5 +1,6 @@
 spawner_price: 100000
 pickaxe_price: 100000
+damager_price: 150000
 mob_kill_reward: 1000
 
 mobs:
