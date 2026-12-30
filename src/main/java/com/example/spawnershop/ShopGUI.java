@@ -54,6 +54,9 @@ public class ShopGUI {
         int pickaxePrice = plugin.getConfig().getInt("pickaxe_price", 100000);
         inv.setItem(49, plugin.getItemManager().createPickaxe(pickaxePrice));
 
+        int damagerPrice = plugin.getConfig().getInt("damager_price", 150000);
+        inv.setItem(51, plugin.getItemManager().createDamagerItem(damagerPrice));
+
         player.openInventory(inv);
     }
 
