@@ -46,13 +46,18 @@ public class ShopListener implements Listener {
     }
 
     private boolean tryBuy(Player player, int price) {
-        var econ = plugin.getEconomy();
-        if (econ.getBalance(player) < price) {
-            player.sendMessage(Component.text("Недостаточно монет! Нужно: " + price, NamedTextColor.RED));
+        var api = plugin.getPointsAPI();
+        int balance = api.look(player.getUniqueId());
+        if (balance < price) {
+            player.sendMessage(Component.text("Недостаточно донат-валюты! Нужно: " + price, NamedTextColor.RED));
             return false;
         }
-        econ.withdrawPlayer(player, price);
-        player.sendMessage(Component.text("Покупка успешна (-" + price + " монет)", NamedTextColor.GREEN));
+        boolean ok = api.take(player.getUniqueId(), price);
+        if (!ok) {
+            player.sendMessage(Component.text("Ошибка списания!", NamedTextColor.RED));
+            return false;
+        }
+        player.sendMessage(Component.text("Покупка успешна (-" + price + " поинтов)", NamedTextColor.GREEN));
         return true;
     }
 
