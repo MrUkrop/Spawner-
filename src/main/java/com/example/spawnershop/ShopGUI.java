@@ -57,6 +57,12 @@ public class ShopGUI {
         int damagerPrice = plugin.getConfig().getInt("damager_price", 150000);
         inv.setItem(51, plugin.getItemManager().createDamagerItem(damagerPrice));
 
+        int cl1x1Price = plugin.getConfig().getInt("chunkloader_1x1_price", 250000);
+        inv.setItem(47, plugin.getItemManager().createChunkLoaderItem(false, cl1x1Price));
+
+        int cl3x3Price = plugin.getConfig().getInt("chunkloader_3x3_price", 600000);
+        inv.setItem(48, plugin.getItemManager().createChunkLoaderItem(true, cl3x3Price));
+
         player.openInventory(inv);
     }
 
