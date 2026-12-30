@@ -8,6 +8,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 
 public class ShopListener implements Listener {
 
@@ -40,6 +41,18 @@ public class ShopListener implements Listener {
             int price = plugin.getConfig().getInt("damager_price", 150000);
             if (tryBuy(player, price)) {
                 give(player, im.createDamagerItem(price));
+            }
+            return;
+        }
+
+        if ("CHUNKLOADER".equals(im.getType(clicked))) {
+            String loaderType = clicked.getItemMeta().getPersistentDataContainer()
+                    .get(im.getChunkLoaderKey(), PersistentDataType.STRING);
+            boolean is3x3 = ItemManager.CHUNKLOADER_VALUE_3X3.equals(loaderType);
+            int price = plugin.getConfig().getInt(is3x3 ? "chunkloader_3x3_price" : "chunkloader_1x1_price",
+                    is3x3 ? 600000 : 250000);
+            if (tryBuy(player, price)) {
+                give(player, im.createChunkLoaderItem(is3x3, price));
             }
             return;
         }
