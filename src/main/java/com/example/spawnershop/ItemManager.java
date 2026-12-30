@@ -137,7 +137,7 @@ public class ItemManager {
     }
 
     public ItemStack createChunkLoaderItem(boolean is3x3, int price) {
-        ItemStack item = new ItemStack(Material.CHORUS_FLOWER);
+        ItemStack item = new ItemStack(Material.LODESTONE);
         ItemMeta meta = item.getItemMeta();
 
         String name = is3x3 ? "Прогрузчик чанков 3×3" : "Прогрузчик чанков 1×1";
