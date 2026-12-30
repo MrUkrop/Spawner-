@@ -20,17 +20,25 @@ public class ItemManager {
     private final NamespacedKey mobKey;
     private final NamespacedKey typeKey;
     private final NamespacedKey spawnedBySpawnerKey;
+    private final NamespacedKey chunkLoaderKey;
+
+    public static final String CHUNKLOADER_NAMESPACE = "chunkloader";
+    public static final String CHUNKLOADER_KEY = "loader_type";
+    public static final String CHUNKLOADER_VALUE_1X1 = "LOADER_1X1";
+    public static final String CHUNKLOADER_VALUE_3X3 = "LOADER_3X3";
 
     public ItemManager(SpawnerShopPlugin plugin) {
         this.plugin = plugin;
         this.mobKey = new NamespacedKey(plugin, "mob_type");
         this.typeKey = new NamespacedKey(plugin, "item_type");
         this.spawnedBySpawnerKey = new NamespacedKey(plugin, "spawned_by_spawner");
+        this.chunkLoaderKey = new NamespacedKey(CHUNKLOADER_NAMESPACE, CHUNKLOADER_KEY);
     }
 
     public NamespacedKey getMobKey() { return mobKey; }
     public NamespacedKey getTypeKey() { return typeKey; }
     public NamespacedKey getSpawnedBySpawnerKey() { return spawnedBySpawnerKey; }
+    public NamespacedKey getChunkLoaderKey() { return chunkLoaderKey; }
 
     private Component mobName(EntityType type) {
         return Component.translatable(type.translationKey());
@@ -122,10 +130,38 @@ public class ItemManager {
                         .decoration(TextDecoration.ITALIC, false)
         ));
 
-        // Переливающийся эффект без зачарований
         meta.setEnchantmentGlintOverride(true);
-
         meta.getPersistentDataContainer().set(typeKey, PersistentDataType.STRING, "DAMAGER");
+        item.setItemMeta(meta);
+        return item;
+    }
+
+    public ItemStack createChunkLoaderItem(boolean is3x3, int price) {
+        ItemStack item = new ItemStack(Material.CHORUS_FLOWER);
+        ItemMeta meta = item.getItemMeta();
+
+        String name = is3x3 ? "Прогрузчик чанков 3×3" : "Прогрузчик чанков 1×1";
+        meta.displayName(Component.text(name, NamedTextColor.AQUA)
+                .decoration(TextDecoration.ITALIC, false)
+                .decoration(TextDecoration.BOLD, true));
+
+        meta.lore(List.of(
+                Component.text(is3x3 ? "Держит 9 чанков загруженными" : "Держит 1 чанк загруженным",
+                        NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false),
+                Component.text("Спавнеры, фермы и редстоун работают", NamedTextColor.GRAY)
+                        .decoration(TextDecoration.ITALIC, false),
+                Component.empty(),
+                Component.text("Цена: " + price + " HowCoins", NamedTextColor.YELLOW)
+                        .decoration(TextDecoration.ITALIC, false),
+                Component.text("▶ Кликните чтобы купить", NamedTextColor.GREEN)
+                        .decoration(TextDecoration.ITALIC, false)
+        ));
+
+        meta.setEnchantmentGlintOverride(true);
+        meta.getPersistentDataContainer().set(typeKey, PersistentDataType.STRING, "CHUNKLOADER");
+        meta.getPersistentDataContainer().set(chunkLoaderKey, PersistentDataType.STRING,
+                is3x3 ? CHUNKLOADER_VALUE_3X3 : CHUNKLOADER_VALUE_1X1);
+
         item.setItemMeta(meta);
         return item;
     }
