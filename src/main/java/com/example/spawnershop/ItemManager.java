@@ -102,6 +102,34 @@ public class ItemManager {
         return item;
     }
 
+    public ItemStack createDamagerItem(int price) {
+        ItemStack item = new ItemStack(Material.BARREL);
+        ItemMeta meta = item.getItemMeta();
+
+        meta.displayName(Component.text("Блок дамагер", NamedTextColor.DARK_PURPLE)
+                .decoration(TextDecoration.ITALIC, false)
+                .decoration(TextDecoration.BOLD, true));
+
+        meta.lore(List.of(
+                Component.text("Автоматически атакует мобов", NamedTextColor.GRAY)
+                        .decoration(TextDecoration.ITALIC, false),
+                Component.text("Собирает монеты и опыт", NamedTextColor.GRAY)
+                        .decoration(TextDecoration.ITALIC, false),
+                Component.empty(),
+                Component.text("Цена: " + price + " HowCoins", NamedTextColor.YELLOW)
+                        .decoration(TextDecoration.ITALIC, false),
+                Component.text("▶ Кликните чтобы купить", NamedTextColor.GREEN)
+                        .decoration(TextDecoration.ITALIC, false)
+        ));
+
+        // Переливающийся эффект без зачарований
+        meta.setEnchantmentGlintOverride(true);
+
+        meta.getPersistentDataContainer().set(typeKey, PersistentDataType.STRING, "DAMAGER");
+        item.setItemMeta(meta);
+        return item;
+    }
+
     public boolean isPickaxe(ItemStack item) {
         if (item == null || !item.hasItemMeta()) return false;
         String t = item.getItemMeta().getPersistentDataContainer().get(typeKey, PersistentDataType.STRING);
