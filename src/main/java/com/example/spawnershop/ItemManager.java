@@ -59,7 +59,7 @@ public class ItemManager {
                         .append(mobName(type).color(NamedTextColor.WHITE))
                         .decoration(TextDecoration.ITALIC, false),
                 Component.empty(),
-                Component.text("Цена: " + price + " монет", NamedTextColor.YELLOW)
+                Component.text("Цена: " + price + " HowCoins", NamedTextColor.YELLOW)
                         .decoration(TextDecoration.ITALIC, false),
                 Component.text("▶ Кликните чтобы купить", NamedTextColor.GREEN)
                         .decoration(TextDecoration.ITALIC, false)
@@ -85,7 +85,7 @@ public class ItemManager {
                 Component.text("с сохранением моба внутри", NamedTextColor.GRAY)
                         .decoration(TextDecoration.ITALIC, false),
                 Component.empty(),
-                Component.text("Цена: " + price + " монет", NamedTextColor.YELLOW)
+                Component.text("Цена: " + price + " HowCoins", NamedTextColor.YELLOW)
                         .decoration(TextDecoration.ITALIC, false),
                 Component.text("▶ Кликните чтобы купить", NamedTextColor.GREEN)
                         .decoration(TextDecoration.ITALIC, false)
