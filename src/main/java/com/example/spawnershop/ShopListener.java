@@ -36,6 +36,14 @@ public class ShopListener implements Listener {
             return;
         }
 
+        if ("DAMAGER".equals(im.getType(clicked))) {
+            int price = plugin.getConfig().getInt("damager_price", 150000);
+            if (tryBuy(player, price)) {
+                give(player, im.createDamagerItem(price));
+            }
+            return;
+        }
+
         EntityType type = im.getMob(clicked);
         if (type == null) return;
 
@@ -49,7 +57,7 @@ public class ShopListener implements Listener {
         var api = plugin.getPointsAPI();
         int balance = api.look(player.getUniqueId());
         if (balance < price) {
-            player.sendMessage(Component.text("Недостаточно донат-валюты! Нужно: " + price, NamedTextColor.RED));
+            player.sendMessage(Component.text("Недостаточно HowCoins! Нужно: " + price, NamedTextColor.RED));
             return false;
         }
         boolean ok = api.take(player.getUniqueId(), price);
@@ -57,7 +65,7 @@ public class ShopListener implements Listener {
             player.sendMessage(Component.text("Ошибка списания!", NamedTextColor.RED));
             return false;
         }
-        player.sendMessage(Component.text("Покупка успешна (-" + price + " поинтов)", NamedTextColor.GREEN));
+        player.sendMessage(Component.text("Покупка успешна (-" + price + " HowCoins)", NamedTextColor.GREEN));
         return true;
     }
 
