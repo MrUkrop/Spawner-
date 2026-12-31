@@ -27,7 +27,6 @@ public class SpawnerListener implements Listener {
 
     public SpawnerListener(SpawnerShopPlugin plugin) { this.plugin = plugin; }
 
-    /** Установка пустого спавнера из магазина */
     @EventHandler
     public void onPlace(BlockPlaceEvent event) {
         ItemStack item = event.getItemInHand();
@@ -45,7 +44,6 @@ public class SpawnerListener implements Listener {
         });
     }
 
-    /** ПКМ яйцом призыва по спавнеру — задаём моба */
     @EventHandler
     public void onEggUse(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
@@ -77,7 +75,6 @@ public class SpawnerListener implements Listener {
                 .append(Component.translatable(type.translationKey()).color(NamedTextColor.YELLOW)));
     }
 
-    /** Помечаем мобов со спавнера */
     @EventHandler
     public void onSpawnerSpawn(SpawnerSpawnEvent event) {
         event.getEntity().getPersistentDataContainer().set(
@@ -87,7 +84,6 @@ public class SpawnerListener implements Listener {
         );
     }
 
-    /** Награда за убийство моба со спавнера */
     @EventHandler
     public void onDeath(EntityDeathEvent event) {
         boolean spawnedBySpawner = event.getEntity().getPersistentDataContainer().has(
@@ -99,12 +95,25 @@ public class SpawnerListener implements Listener {
         Player killer = event.getEntity().getKiller();
         if (killer == null) return;
 
-        int reward = plugin.getConfig().getInt("mob_kill_reward", 1000);
+        EntityType type = event.getEntity().getType();
+        String range = plugin.getConfig().getString("mob_kill_rewards." + type.name(), "512-659");
+
+        int min, max;
+        try {
+            String[] parts = range.split("-");
+            min = Integer.parseInt(parts[0].trim());
+            max = Integer.parseInt(parts[1].trim());
+        } catch (Exception e) {
+            min = 512;
+            max = 659;
+        }
+
+        int reward = min + (int) (Math.random() * (max - min + 1));
+
         plugin.getPointsAPI().give(killer.getUniqueId(), reward);
         killer.sendMessage(Component.text("+" + reward + " HowCoins за убийство моба со спавнера", NamedTextColor.GOLD));
     }
 
-    /** Добыча спавнера кастомной киркой */
     @EventHandler
     public void onBreak(BlockBreakEvent event) {
         Block block = event.getBlock();
