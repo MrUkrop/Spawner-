@@ -41,10 +41,7 @@ public class SpawnerListener implements Listener {
                 if (spawner.getSpawnedType() != type) {
                     spawner.setSpawnedType(type);
                 }
-                // Спавн в 1.5 раза быстрее
-                spawner.setMinSpawnDelay(133);
-                spawner.setMaxSpawnDelay(533);
-                spawner.setSpawnCount(6);
+                spawner.setRequiredPlayerRange(0);
                 spawner.update(true, false);
             }
         });
@@ -72,7 +69,7 @@ public class SpawnerListener implements Listener {
 
         int reward = plugin.getConfig().getInt("mob_kill_reward", 1000);
         plugin.getPointsAPI().give(killer.getUniqueId(), reward);
-        killer.sendMessage(Component.text("+" + reward + " поинтов за убийство моба со спавнера", NamedTextColor.GOLD));
+        killer.sendMessage(Component.text("+" + reward + " HowCoins за убийство моба со спавнера", NamedTextColor.GOLD));
     }
 
     @EventHandler
@@ -91,7 +88,7 @@ public class SpawnerListener implements Listener {
 
         event.setDropItems(false);
         block.getWorld().dropItemNaturally(block.getLocation(),
-                plugin.getItemManager().createSpawner(type, 0));
+                plugin.getItemManager().createSpawnerClean(type));
 
         event.getPlayer().sendMessage(Component.text("Спавнер добыт!", NamedTextColor.GREEN));
     }
