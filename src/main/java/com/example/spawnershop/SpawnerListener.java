@@ -40,12 +40,7 @@ public class SpawnerListener implements Listener {
             BlockState state = block.getState();
             if (!(state instanceof CreatureSpawner spawner)) return;
 
-            spawner.setRequiredPlayerRange(0);
-            spawner.setMinSpawnDelay(133);
-            spawner.setMaxSpawnDelay(533);
-            spawner.setSpawnCount(6);
-            spawner.setDelay(0);
-
+            spawner.setRequiredPlayerRange(16);
             spawner.update(true, true);
         });
     }
@@ -69,11 +64,7 @@ public class SpawnerListener implements Listener {
         BlockState state = block.getState();
         if (state instanceof CreatureSpawner spawner) {
             spawner.setSpawnedType(type);
-            spawner.setRequiredPlayerRange(0);
-            spawner.setMinSpawnDelay(133);
-            spawner.setMaxSpawnDelay(533);
-            spawner.setSpawnCount(6);
-            spawner.setDelay(0);
+            spawner.setRequiredPlayerRange(16);
             spawner.update(true, true);
         }
 
