@@ -23,16 +23,13 @@ public class ShopListener implements Listener {
         if (event.getClickedInventory() == null) return;
         if (!event.getClickedInventory().equals(event.getInventory())) return;
 
-        // Все клики в меню заблокированы
         event.setCancelled(true);
-
         if (event.getCurrentItem() == null || event.getCurrentItem().getType().isAir()) return;
         if (!(event.getWhoClicked() instanceof Player player)) return;
 
         ItemStack clicked = event.getCurrentItem();
         String menu = holder.getMenuType();
 
-        // Главное меню — навигация по 3 разделам
         if ("MAIN".equals(menu)) {
             int slot = event.getSlot();
             if (slot == 11) plugin.getShopGUI().openSpawners(player);
@@ -41,51 +38,37 @@ public class ShopListener implements Listener {
             return;
         }
 
-        // Кнопка "Назад"
         if (clicked.getType() == Material.ARROW) {
             plugin.getShopGUI().openMain(player);
             return;
         }
 
-        // Жёлтое стекло — не кликабельно
-        if (clicked.getType() == Material.YELLOW_STAINED_GLASS_PANE) {
-            return;
-        }
+        if (clicked.getType() == Material.YELLOW_STAINED_GLASS_PANE) return;
 
         ItemManager im = plugin.getItemManager();
 
-        // Кирка
         if (im.isPickaxe(clicked)) {
-            int price = plugin.getConfig().getInt("pickaxe_price", 100000);
-            if (tryBuy(player, price)) {
-                give(player, im.createPickaxeClean());
-            }
+            int price = plugin.getConfig().getInt("pickaxe_price", 6200);
+            if (tryBuy(player, price)) give(player, im.createPickaxeClean());
             return;
         }
 
-        // Дамагер
         if ("DAMAGER".equals(im.getType(clicked))) {
-            int price = plugin.getConfig().getInt("damager_price", 150000);
-            if (tryBuy(player, price)) {
-                give(player, im.createDamagerClean());
-            }
+            int price = plugin.getConfig().getInt("damager_price", 7500);
+            if (tryBuy(player, price)) give(player, im.createDamagerClean());
             return;
         }
 
-        // Прогрузчик
         if ("CHUNKLOADER".equals(im.getType(clicked))) {
             String loaderType = clicked.getItemMeta().getPersistentDataContainer()
                     .get(im.getChunkLoaderKey(), PersistentDataType.STRING);
             boolean is3x3 = ItemManager.CHUNKLOADER_VALUE_3X3.equals(loaderType);
             int price = plugin.getConfig().getInt(is3x3 ? "chunkloader_3x3_price" : "chunkloader_1x1_price",
-                    is3x3 ? 600000 : 250000);
-            if (tryBuy(player, price)) {
-                give(player, im.createChunkLoaderClean(is3x3));
-            }
+                    is3x3 ? 18420 : 6850);
+            if (tryBuy(player, price)) give(player, im.createChunkLoaderClean(is3x3));
             return;
         }
 
-        // Пустой спавнер (набор 1/8/16)
         if ("SPAWNER_EMPTY".equals(im.getType(clicked))) {
             int amount = clicked.getAmount();
             String configKey = switch (amount) {
@@ -93,21 +76,16 @@ public class ShopListener implements Listener {
                 case 8 -> "spawner_8_price";
                 default -> "spawner_1_price";
             };
-            int price = plugin.getConfig().getInt(configKey, 100000);
-            if (tryBuy(player, price)) {
-                give(player, im.createEmptySpawnerClean(amount));
-            }
+            int price = plugin.getConfig().getInt(configKey, 9000);
+            if (tryBuy(player, price)) give(player, im.createEmptySpawnerClean(amount));
             return;
         }
 
-        // Яйцо призыва
         if ("SPAWN_EGG".equals(im.getType(clicked))) {
             EntityType type = im.getMob(clicked);
             if (type == null) return;
-            int price = plugin.getConfig().getInt("egg_price", 50000);
-            if (tryBuy(player, price)) {
-                give(player, im.createSpawnEggClean(type));
-            }
+            int price = plugin.getConfig().getInt("egg_prices." + type.name(), 5000);
+            if (tryBuy(player, price)) give(player, im.createSpawnEggClean(type));
             return;
         }
     }
