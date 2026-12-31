@@ -20,7 +20,7 @@ public class ShopGUI {
 
     public void openMain(Player player) {
         ShopHolder holder = new ShopHolder("MAIN");
-        Inventory inv = Bukkit.createInventory(holder, 54, Component.text("Магазин спавнеров"));
+        Inventory inv = Bukkit.createInventory(holder, 54, Component.text("Донат-магазин"));
         holder.setInventory(inv);
 
         ItemStack glass = createGlass();
@@ -28,7 +28,6 @@ public class ShopGUI {
             inv.setItem(i, glass);
         }
 
-        // Наборы спавнеров: 1, 8, 16
         int p1 = plugin.getConfig().getInt("spawner_1_price", 100000);
         int p8 = plugin.getConfig().getInt("spawner_8_price", 700000);
         int p16 = plugin.getConfig().getInt("spawner_16_price", 1200000);
@@ -37,7 +36,6 @@ public class ShopGUI {
         inv.setItem(11, plugin.getItemManager().createEmptySpawner(8, p8));
         inv.setItem(12, plugin.getItemManager().createEmptySpawner(16, p16));
 
-        // Яйца призыва
         List<String> eggMobs = plugin.getConfig().getStringList("egg_mobs");
         int eggPrice = plugin.getConfig().getInt("egg_price", 50000);
 
