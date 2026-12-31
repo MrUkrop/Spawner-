@@ -1,15 +1,55 @@
-spawner_1_price: 100000
-spawner_8_price: 700000
-spawner_16_price: 1200000
+spawner_1_price: 9000
+spawner_8_price: 72000
+spawner_16_price: 144000
 
-egg_price: 50000
+pickaxe_price: 6200
+damager_price: 7500
+chunkloader_1x1_price: 6850
+chunkloader_3x3_price: 18420
 
-pickaxe_price: 100000
-damager_price: 150000
-chunkloader_1x1_price: 250000
-chunkloader_3x3_price: 600000
+egg_prices:
+  CHICKEN: 5000
+  SHEEP: 5000
+  COW: 5000
+  PIG: 5000
+  PANDA: 5000
+  SPIDER: 5000
 
-mob_kill_reward: 1000
+  ZOMBIE: 9500
+  SKELETON: 9500
+  ZOGLIN: 9500
+  GHAST: 9500
+  ENDERMAN: 9500
+  IRON_GOLEM: 9500
+  BLAZE: 9500
+
+  CREEPER: 18000
+  SILVERFISH: 18000
+  SLIME: 18000
+  MAGMA_CUBE: 18000
+  WITCH: 18000
+
+mob_kill_rewards:
+  CHICKEN: "112-225"
+  SHEEP: "112-225"
+  COW: "112-225"
+  PIG: "112-225"
+  PANDA: "112-225"
+  SPIDER: "112-225"
+
+  ZOMBIE: "512-659"
+  SKELETON: "512-659"
+  ZOGLIN: "512-659"
+  GHAST: "512-659"
+  ENDERMAN: "512-659"
+  IRON_GOLEM: "512-659"
+  BLAZE: "512-659"
+
+  CREEPER: "826-1142"
+  SILVERFISH: "826-1142"
+  SLIME: "826-1142"
+  MAGMA_CUBE: "826-1142"
+  WITCH: "826-1142"
 
 egg_mobs:
   - CREEPER
