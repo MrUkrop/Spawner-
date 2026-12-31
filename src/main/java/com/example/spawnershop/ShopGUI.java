@@ -19,7 +19,6 @@ public class ShopGUI {
 
     public ShopGUI(SpawnerShopPlugin plugin) { this.plugin = plugin; }
 
-    /** Главное меню с 3 разделами по центру */
     public void openMain(Player player) {
         ShopHolder holder = new ShopHolder("MAIN");
         Inventory inv = Bukkit.createInventory(holder, 27, Component.text("Донат-магазин"));
@@ -27,7 +26,6 @@ public class ShopGUI {
 
         fillGlass(inv);
 
-        // 3 раздела по центру: слоты 11, 13, 15 (между ними по 1 слоту)
         inv.setItem(11, createCategory(Material.SPAWNER, "Спавнеры",
                 List.of("Наборы спавнеров", "1 / 8 / 16 штук")));
         inv.setItem(13, createCategory(Material.ZOMBIE_SPAWN_EGG, "Яйца для спавнеров",
@@ -38,7 +36,6 @@ public class ShopGUI {
         player.openInventory(inv);
     }
 
-    /** Раздел 1: Спавнеры (наборы 1/8/16) */
     public void openSpawners(Player player) {
         ShopHolder holder = new ShopHolder("SPAWNERS");
         Inventory inv = Bukkit.createInventory(holder, 27, Component.text("Спавнеры"));
@@ -46,9 +43,9 @@ public class ShopGUI {
 
         fillGlass(inv);
 
-        int p1 = plugin.getConfig().getInt("spawner_1_price", 100000);
-        int p8 = plugin.getConfig().getInt("spawner_8_price", 700000);
-        int p16 = plugin.getConfig().getInt("spawner_16_price", 1200000);
+        int p1 = plugin.getConfig().getInt("spawner_1_price", 9000);
+        int p8 = plugin.getConfig().getInt("spawner_8_price", 72000);
+        int p16 = plugin.getConfig().getInt("spawner_16_price", 144000);
 
         inv.setItem(11, plugin.getItemManager().createEmptySpawner(1, p1));
         inv.setItem(13, plugin.getItemManager().createEmptySpawner(8, p8));
@@ -59,7 +56,6 @@ public class ShopGUI {
         player.openInventory(inv);
     }
 
-    /** Раздел 2: Яйца для спавнеров */
     public void openEggs(Player player) {
         ShopHolder holder = new ShopHolder("EGGS");
         Inventory inv = Bukkit.createInventory(holder, 54, Component.text("Яйца для спавнеров"));
@@ -68,7 +64,6 @@ public class ShopGUI {
         fillGlass(inv);
 
         List<String> eggMobs = plugin.getConfig().getStringList("egg_mobs");
-        int eggPrice = plugin.getConfig().getInt("egg_price", 50000);
 
         int[] slots = {
                 10, 11, 12, 13, 14, 15, 16,
@@ -85,7 +80,9 @@ public class ShopGUI {
             } catch (IllegalArgumentException e) {
                 continue;
             }
-            inv.setItem(slots[idx], plugin.getItemManager().createSpawnEgg(type, eggPrice));
+
+            int price = plugin.getConfig().getInt("egg_prices." + mobName, 5000);
+            inv.setItem(slots[idx], plugin.getItemManager().createSpawnEgg(type, price));
             idx++;
         }
 
@@ -94,7 +91,6 @@ public class ShopGUI {
         player.openInventory(inv);
     }
 
-    /** Раздел 3: Уникальные предметы */
     public void openUnique(Player player) {
         ShopHolder holder = new ShopHolder("UNIQUE");
         Inventory inv = Bukkit.createInventory(holder, 27, Component.text("Уникальные предметы"));
@@ -102,10 +98,10 @@ public class ShopGUI {
 
         fillGlass(inv);
 
-        int pickaxePrice = plugin.getConfig().getInt("pickaxe_price", 100000);
-        int damagerPrice = plugin.getConfig().getInt("damager_price", 150000);
-        int cl1x1 = plugin.getConfig().getInt("chunkloader_1x1_price", 250000);
-        int cl3x3 = plugin.getConfig().getInt("chunkloader_3x3_price", 600000);
+        int pickaxePrice = plugin.getConfig().getInt("pickaxe_price", 6200);
+        int damagerPrice = plugin.getConfig().getInt("damager_price", 7500);
+        int cl1x1 = plugin.getConfig().getInt("chunkloader_1x1_price", 6850);
+        int cl3x3 = plugin.getConfig().getInt("chunkloader_3x3_price", 18420);
 
         inv.setItem(10, plugin.getItemManager().createPickaxe(pickaxePrice));
         inv.setItem(12, plugin.getItemManager().createDamagerItem(damagerPrice));
@@ -152,7 +148,6 @@ public class ShopGUI {
         return item;
     }
 
-    /** Жёлтая стеклянная панель без названия */
     private ItemStack createGlass() {
         ItemStack glass = new ItemStack(Material.YELLOW_STAINED_GLASS_PANE);
         ItemMeta meta = glass.getItemMeta();
