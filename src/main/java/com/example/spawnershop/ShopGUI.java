@@ -28,27 +28,37 @@ public class ShopGUI {
             inv.setItem(i, glass);
         }
 
-        List<String> mobs = plugin.getConfig().getStringList("mobs");
-        int price = plugin.getConfig().getInt("spawner_price", 100000);
+        // Наборы спавнеров: 1, 8, 16
+        int p1 = plugin.getConfig().getInt("spawner_1_price", 100000);
+        int p8 = plugin.getConfig().getInt("spawner_8_price", 700000);
+        int p16 = plugin.getConfig().getInt("spawner_16_price", 1200000);
 
-        int[] centerSlots = {
-                10, 11, 12, 13, 14, 15, 16,
+        inv.setItem(10, plugin.getItemManager().createEmptySpawner(1, p1));
+        inv.setItem(11, plugin.getItemManager().createEmptySpawner(8, p8));
+        inv.setItem(12, plugin.getItemManager().createEmptySpawner(16, p16));
+
+        // Яйца призыва
+        List<String> eggMobs = plugin.getConfig().getStringList("egg_mobs");
+        int eggPrice = plugin.getConfig().getInt("egg_price", 50000);
+
+        int[] eggSlots = {
                 19, 20, 21, 22, 23, 24, 25,
-                28, 29, 30, 31, 32, 33, 34
+                28, 29, 30, 31, 32, 33, 34,
+                37, 38, 39, 40, 41
         };
 
-        int index = 0;
-        for (String mobName : mobs) {
-            if (index >= centerSlots.length) break;
+        int idx = 0;
+        for (String mobName : eggMobs) {
+            if (idx >= eggSlots.length) break;
             EntityType type;
             try {
                 type = EntityType.valueOf(mobName);
             } catch (IllegalArgumentException e) {
                 continue;
             }
-            ItemStack spawner = plugin.getItemManager().createSpawner(type, price);
-            inv.setItem(centerSlots[index], spawner);
-            index++;
+            ItemStack egg = plugin.getItemManager().createSpawnEgg(type, eggPrice);
+            inv.setItem(eggSlots[idx], egg);
+            idx++;
         }
 
         int pickaxePrice = plugin.getConfig().getInt("pickaxe_price", 100000);
