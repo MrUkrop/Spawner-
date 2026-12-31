@@ -32,7 +32,7 @@ public class ShopListener implements Listener {
         if (im.isPickaxe(clicked)) {
             int price = plugin.getConfig().getInt("pickaxe_price", 100000);
             if (tryBuy(player, price)) {
-                give(player, im.createPickaxe(price));
+                give(player, im.createPickaxeClean());
             }
             return;
         }
@@ -40,7 +40,7 @@ public class ShopListener implements Listener {
         if ("DAMAGER".equals(im.getType(clicked))) {
             int price = plugin.getConfig().getInt("damager_price", 150000);
             if (tryBuy(player, price)) {
-                give(player, im.createDamagerItem(price));
+                give(player, im.createDamagerClean());
             }
             return;
         }
@@ -52,17 +52,33 @@ public class ShopListener implements Listener {
             int price = plugin.getConfig().getInt(is3x3 ? "chunkloader_3x3_price" : "chunkloader_1x1_price",
                     is3x3 ? 600000 : 250000);
             if (tryBuy(player, price)) {
-                give(player, im.createChunkLoaderItem(is3x3, price));
+                give(player, im.createChunkLoaderClean(is3x3));
             }
             return;
         }
 
-        EntityType type = im.getMob(clicked);
-        if (type == null) return;
+        if ("SPAWNER_EMPTY".equals(im.getType(clicked))) {
+            int amount = clicked.getAmount();
+            String configKey = switch (amount) {
+                case 16 -> "spawner_16_price";
+                case 8 -> "spawner_8_price";
+                default -> "spawner_1_price";
+            };
+            int price = plugin.getConfig().getInt(configKey, 100000);
+            if (tryBuy(player, price)) {
+                give(player, im.createEmptySpawnerClean(amount));
+            }
+            return;
+        }
 
-        int price = plugin.getConfig().getInt("spawner_price", 100000);
-        if (tryBuy(player, price)) {
-            give(player, im.createSpawner(type, price));
+        if ("SPAWN_EGG".equals(im.getType(clicked))) {
+            EntityType type = im.getMob(clicked);
+            if (type == null) return;
+            int price = plugin.getConfig().getInt("egg_price", 50000);
+            if (tryBuy(player, price)) {
+                give(player, im.createSpawnEggClean(type));
+            }
+            return;
         }
     }
 
