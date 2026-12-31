@@ -27,11 +27,11 @@ public class SpawnerShopPlugin extends JavaPlugin {
         itemManager = new ItemManager(this);
         shopGUI = new ShopGUI(this);
 
-        getCommand("spawnershop").setExecutor(new ShopCommand(this));
+        getCommand("shop").setExecutor(new ShopCommand(this));
         getServer().getPluginManager().registerEvents(new ShopListener(this), this);
         getServer().getPluginManager().registerEvents(new SpawnerListener(this), this);
 
-        getLogger().info("SpawnerShop включён.");
+        getLogger().info("Донат-магазин включён.");
     }
 
     public static SpawnerShopPlugin getInstance() { return instance; }
