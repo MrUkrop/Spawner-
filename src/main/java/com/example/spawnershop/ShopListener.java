@@ -2,6 +2,7 @@ package com.example.spawnershop;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Material;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -18,15 +19,39 @@ public class ShopListener implements Listener {
 
     @EventHandler
     public void onClick(InventoryClickEvent event) {
-        if (!(event.getInventory().getHolder() instanceof ShopHolder)) return;
+        if (!(event.getInventory().getHolder() instanceof ShopHolder holder)) return;
         if (event.getClickedInventory() == null) return;
         if (!event.getClickedInventory().equals(event.getInventory())) return;
 
+        // Все клики в меню заблокированы
         event.setCancelled(true);
+
         if (event.getCurrentItem() == null || event.getCurrentItem().getType().isAir()) return;
         if (!(event.getWhoClicked() instanceof Player player)) return;
 
         ItemStack clicked = event.getCurrentItem();
+        String menu = holder.getMenuType();
+
+        // Главное меню — навигация по 3 разделам
+        if ("MAIN".equals(menu)) {
+            int slot = event.getSlot();
+            if (slot == 11) plugin.getShopGUI().openSpawners(player);
+            else if (slot == 13) plugin.getShopGUI().openEggs(player);
+            else if (slot == 15) plugin.getShopGUI().openUnique(player);
+            return;
+        }
+
+        // Кнопка "Назад"
+        if (clicked.getType() == Material.ARROW) {
+            plugin.getShopGUI().openMain(player);
+            return;
+        }
+
+        // Жёлтое стекло — не кликабельно
+        if (clicked.getType() == Material.YELLOW_STAINED_GLASS_PANE) {
+            return;
+        }
+
         ItemManager im = plugin.getItemManager();
 
         // Кирка
