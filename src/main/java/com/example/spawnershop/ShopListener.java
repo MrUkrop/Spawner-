@@ -29,6 +29,7 @@ public class ShopListener implements Listener {
         ItemStack clicked = event.getCurrentItem();
         ItemManager im = plugin.getItemManager();
 
+        // Кирка
         if (im.isPickaxe(clicked)) {
             int price = plugin.getConfig().getInt("pickaxe_price", 100000);
             if (tryBuy(player, price)) {
@@ -37,6 +38,7 @@ public class ShopListener implements Listener {
             return;
         }
 
+        // Дамагер
         if ("DAMAGER".equals(im.getType(clicked))) {
             int price = plugin.getConfig().getInt("damager_price", 150000);
             if (tryBuy(player, price)) {
@@ -45,6 +47,7 @@ public class ShopListener implements Listener {
             return;
         }
 
+        // Прогрузчик
         if ("CHUNKLOADER".equals(im.getType(clicked))) {
             String loaderType = clicked.getItemMeta().getPersistentDataContainer()
                     .get(im.getChunkLoaderKey(), PersistentDataType.STRING);
@@ -57,6 +60,7 @@ public class ShopListener implements Listener {
             return;
         }
 
+        // Пустой спавнер (набор 1/8/16)
         if ("SPAWNER_EMPTY".equals(im.getType(clicked))) {
             int amount = clicked.getAmount();
             String configKey = switch (amount) {
@@ -71,6 +75,7 @@ public class ShopListener implements Listener {
             return;
         }
 
+        // Яйцо призыва
         if ("SPAWN_EGG".equals(im.getType(clicked))) {
             EntityType type = im.getMob(clicked);
             if (type == null) return;
