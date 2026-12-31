@@ -73,7 +73,15 @@ public class ItemManager {
 
         try {
             String entityId = type.getKey().getKey();
-            String nbt = "{BlockEntityTag:{SpawnData:{entity:{id:\"minecraft:" + entityId + "\"}}}}";
+            // Сразу пишем RequiredPlayerRange: 0, Min/MaxSpawnDelay и SpawnCount,
+            // чтобы не было конфликта при установке.
+            String nbt = "{BlockEntityTag:{"
+                    + "SpawnData:{entity:{id:\"minecraft:" + entityId + "\"}},"
+                    + "RequiredPlayerRange:0,"
+                    + "MinSpawnDelay:133,"
+                    + "MaxSpawnDelay:533,"
+                    + "SpawnCount:6"
+                    + "}}";
             item = Bukkit.getUnsafe().modifyItemStack(item, nbt);
         } catch (Exception e) {
             plugin.getLogger().warning("Не удалось записать BlockEntityTag для " + type.name() + ": " + e.getMessage());
