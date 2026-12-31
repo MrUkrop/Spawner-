@@ -3,7 +3,6 @@ package com.example.spawnershop;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.EntityType;
@@ -44,9 +43,51 @@ public class ItemManager {
         return Component.translatable(type.translationKey());
     }
 
-    /** Предмет для магазина — с ценой. */
-    public ItemStack createSpawner(EntityType type, int price) {
-        ItemStack item = buildSpawner(type);
+    public ItemStack createEmptySpawner(int amount, int price) {
+        ItemStack item = new ItemStack(Material.SPAWNER, amount);
+        ItemMeta meta = item.getItemMeta();
+
+        meta.displayName(Component.text("Спавнер", NamedTextColor.GOLD)
+                .decoration(TextDecoration.ITALIC, false));
+
+        meta.lore(List.of(
+                Component.text("Пустой спавнер", NamedTextColor.GRAY)
+                        .decoration(TextDecoration.ITALIC, false),
+                Component.text("Вставьте яйцо призыва, чтобы задать моба", NamedTextColor.GRAY)
+                        .decoration(TextDecoration.ITALIC, false),
+                Component.empty(),
+                Component.text("Цена за набор: " + price + " HowCoins", NamedTextColor.YELLOW)
+                        .decoration(TextDecoration.ITALIC, false),
+                Component.text("▶ Кликните чтобы купить", NamedTextColor.GREEN)
+                        .decoration(TextDecoration.ITALIC, false)
+        ));
+
+        meta.getPersistentDataContainer().set(typeKey, PersistentDataType.STRING, "SPAWNER_EMPTY");
+        item.setItemMeta(meta);
+        return item;
+    }
+
+    public ItemStack createEmptySpawnerClean(int amount) {
+        ItemStack item = new ItemStack(Material.SPAWNER, amount);
+        ItemMeta meta = item.getItemMeta();
+
+        meta.displayName(Component.text("Спавнер", NamedTextColor.GOLD)
+                .decoration(TextDecoration.ITALIC, false));
+
+        meta.lore(List.of(
+                Component.text("Пустой спавнер", NamedTextColor.GRAY)
+                        .decoration(TextDecoration.ITALIC, false),
+                Component.text("Вставьте яйцо призыва, чтобы задать моба", NamedTextColor.GRAY)
+                        .decoration(TextDecoration.ITALIC, false)
+        ));
+
+        meta.getPersistentDataContainer().set(typeKey, PersistentDataType.STRING, "SPAWNER_EMPTY");
+        item.setItemMeta(meta);
+        return item;
+    }
+
+    public ItemStack createSpawnEgg(EntityType type, int price) {
+        ItemStack item = buildSpawnEgg(type);
         ItemMeta meta = item.getItemMeta();
         if (meta == null) return item;
 
@@ -63,50 +104,37 @@ public class ItemManager {
         return item;
     }
 
-    /** Предмет для инвентаря — без цены. */
-    public ItemStack createSpawnerClean(EntityType type) {
-        return buildSpawner(type);
+    public ItemStack createSpawnEggClean(EntityType type) {
+        return buildSpawnEgg(type);
     }
 
-    private ItemStack buildSpawner(EntityType type) {
-        ItemStack item = new ItemStack(Material.SPAWNER);
-
+    private ItemStack buildSpawnEgg(EntityType type) {
+        Material eggMat;
         try {
-            String entityId = type.getKey().getKey();
-            // Сразу пишем RequiredPlayerRange: 0, Min/MaxSpawnDelay и SpawnCount,
-            // чтобы не было конфликта при установке.
-            String nbt = "{BlockEntityTag:{"
-                    + "SpawnData:{entity:{id:\"minecraft:" + entityId + "\"}},"
-                    + "RequiredPlayerRange:0,"
-                    + "MinSpawnDelay:133,"
-                    + "MaxSpawnDelay:533,"
-                    + "SpawnCount:6"
-                    + "}}";
-            item = Bukkit.getUnsafe().modifyItemStack(item, nbt);
-        } catch (Exception e) {
-            plugin.getLogger().warning("Не удалось записать BlockEntityTag для " + type.name() + ": " + e.getMessage());
+            eggMat = Material.valueOf(type.name() + "_SPAWN_EGG");
+        } catch (IllegalArgumentException e) {
+            eggMat = Material.ZOMBIE_SPAWN_EGG;
         }
 
+        ItemStack item = new ItemStack(eggMat);
         ItemMeta meta = item.getItemMeta();
         if (meta == null) return item;
 
-        meta.displayName(Component.text("Спавнер: ", NamedTextColor.GOLD)
+        meta.displayName(Component.text("Яйцо призыва: ", NamedTextColor.GREEN)
                 .append(mobName(type).color(NamedTextColor.YELLOW))
                 .decoration(TextDecoration.ITALIC, false));
 
         meta.lore(List.of(
-                Component.text("Моб: ", NamedTextColor.GRAY)
-                        .append(mobName(type).color(NamedTextColor.WHITE))
+                Component.text("ПКМ по спавнеру — задать моба", NamedTextColor.GRAY)
                         .decoration(TextDecoration.ITALIC, false)
         ));
 
         meta.getPersistentDataContainer().set(mobKey, PersistentDataType.STRING, type.name());
-        meta.getPersistentDataContainer().set(typeKey, PersistentDataType.STRING, "SPAWNER");
+        meta.getPersistentDataContainer().set(typeKey, PersistentDataType.STRING, "SPAWN_EGG");
         item.setItemMeta(meta);
         return item;
     }
 
-    /** Магазинный вариант кирки — с ценой. */
     public ItemStack createPickaxe(int price) {
         ItemStack item = buildPickaxe();
         ItemMeta meta = item.getItemMeta();
@@ -125,7 +153,6 @@ public class ItemManager {
         return item;
     }
 
-    /** Предмет для инвентаря — без цены. */
     public ItemStack createPickaxeClean() {
         return buildPickaxe();
     }
@@ -153,7 +180,6 @@ public class ItemManager {
         return item;
     }
 
-    /** Магазинный вариант дамагера — с ценой. */
     public ItemStack createDamagerItem(int price) {
         ItemStack item = buildDamager();
         ItemMeta meta = item.getItemMeta();
@@ -172,7 +198,6 @@ public class ItemManager {
         return item;
     }
 
-    /** Предмет для инвентаря — без цены. */
     public ItemStack createDamagerClean() {
         return buildDamager();
     }
@@ -196,7 +221,6 @@ public class ItemManager {
         return item;
     }
 
-    /** Магазинный вариант прогрузчика — с ценой. */
     public ItemStack createChunkLoaderItem(boolean is3x3, int price) {
         ItemStack item = buildChunkLoader(is3x3);
         ItemMeta meta = item.getItemMeta();
@@ -215,7 +239,6 @@ public class ItemManager {
         return item;
     }
 
-    /** Предмет для инвентаря — без цены. */
     public ItemStack createChunkLoaderClean(boolean is3x3) {
         return buildChunkLoader(is3x3);
     }
