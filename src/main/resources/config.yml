@@ -1,17 +1,32 @@
-spawner_price: 100000
+spawner_1_price: 100000
+spawner_8_price: 700000
+spawner_16_price: 1200000
+
+egg_price: 50000
+
 pickaxe_price: 100000
 damager_price: 150000
 chunkloader_1x1_price: 250000
 chunkloader_3x3_price: 600000
+
 mob_kill_reward: 1000
 
-mobs:
-  - ZOMBIE
-  - SKELETON
+egg_mobs:
   - CREEPER
+  - SKELETON
+  - MAGMA_CUBE
+  - SLIME
+  - ZOGLIN
+  - CHICKEN
+  - COW
+  - SHEEP
+  - PANDA
+  - ENDERMAN
+  - SILVERFISH
+  - WITCH
+  - ZOMBIE
   - SPIDER
   - BLAZE
-  - ENDERMAN
   - PIG
-  - COW
-  - CHICKEN
+  - IRON_GOLEM
+  - GHAST
