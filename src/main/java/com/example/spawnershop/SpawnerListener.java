@@ -35,25 +35,23 @@ public class SpawnerListener implements Listener {
 
         Block block = event.getBlockPlaced();
 
-        // Применяем параметры через 1 тик, когда BlockEntityTag из предмета уже применился
         Bukkit.getScheduler().runTask(plugin, () -> {
             BlockState state = block.getState();
             if (!(state instanceof CreatureSpawner spawner)) return;
 
-            // 1. Тип моба
-            if (spawner.getSpawnedType() != type) {
+            // Не перезаписываем тип, если он уже пришёл из BlockEntityTag
+            if (spawner.getSpawnedType() == null || spawner.getSpawnedType() != type) {
                 spawner.setSpawnedType(type);
             }
 
-            // 2. Работа без игрока рядом
             spawner.setRequiredPlayerRange(0);
-
-            // 3. Ускоренный спавн (1.5x от ванильного 200–800)
             spawner.setMinSpawnDelay(133);
             spawner.setMaxSpawnDelay(533);
             spawner.setSpawnCount(6);
+            spawner.setDelay(0);
 
-            spawner.update(true, false);
+            // Обновляем и TileEntity, и соседние блоки
+            spawner.update(true, true);
         });
     }
 
