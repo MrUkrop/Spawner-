@@ -98,38 +98,31 @@ public class ItemManager {
         return item;
     }
 
+    /** Магазинный вариант кирки — с ценой. */
     public ItemStack createPickaxe(int price) {
-        ItemStack item = new ItemStack(Material.GOLDEN_PICKAXE);
+        ItemStack item = buildPickaxe();
         ItemMeta meta = item.getItemMeta();
+        if (meta == null) return item;
 
-        meta.displayName(Component.text("Кирка спавнеров", NamedTextColor.LIGHT_PURPLE)
-                .decoration(TextDecoration.ITALIC, false)
-                .decoration(TextDecoration.BOLD, true));
-
-        meta.lore(List.of(
-                Component.text("Позволяет добыть 1 спавнер", NamedTextColor.GRAY)
-                        .decoration(TextDecoration.ITALIC, false),
-                Component.text("с сохранением моба внутри", NamedTextColor.GRAY)
-                        .decoration(TextDecoration.ITALIC, false),
-                Component.empty(),
-                Component.text("Цена: " + price + " HowCoins", NamedTextColor.YELLOW)
-                        .decoration(TextDecoration.ITALIC, false),
-                Component.text("▶ Кликните чтобы купить", NamedTextColor.GREEN)
-                        .decoration(TextDecoration.ITALIC, false)
-        ));
-
-        short maxDurability = Material.GOLDEN_PICKAXE.getMaxDurability();
-        if (meta instanceof Damageable damageable) {
-            damageable.setDamage(maxDurability - 1);
+        List<Component> lore = meta.lore();
+        if (lore != null) {
+            lore.add(Component.empty());
+            lore.add(Component.text("Цена: " + price + " HowCoins", NamedTextColor.YELLOW)
+                    .decoration(TextDecoration.ITALIC, false));
+            lore.add(Component.text("▶ Кликните чтобы купить", NamedTextColor.GREEN)
+                    .decoration(TextDecoration.ITALIC, false));
+            meta.lore(lore);
+            item.setItemMeta(meta);
         }
-
-        meta.getPersistentDataContainer().set(typeKey, PersistentDataType.STRING, "PICKAXE");
-
-        item.setItemMeta(meta);
         return item;
     }
 
+    /** Предмет для инвентаря — без цены. */
     public ItemStack createPickaxeClean() {
+        return buildPickaxe();
+    }
+
+    private ItemStack buildPickaxe() {
         ItemStack item = new ItemStack(Material.GOLDEN_PICKAXE);
         ItemMeta meta = item.getItemMeta();
 
@@ -138,9 +131,7 @@ public class ItemManager {
                 .decoration(TextDecoration.BOLD, true));
 
         meta.lore(List.of(
-                Component.text("Позволяет добыть 1 спавнер", NamedTextColor.GRAY)
-                        .decoration(TextDecoration.ITALIC, false),
-                Component.text("с сохранением моба внутри", NamedTextColor.GRAY)
+                Component.text("Может сломать спавнер, но только 1 раз", NamedTextColor.GRAY)
                         .decoration(TextDecoration.ITALIC, false)
         ));
 
@@ -150,38 +141,35 @@ public class ItemManager {
         }
 
         meta.getPersistentDataContainer().set(typeKey, PersistentDataType.STRING, "PICKAXE");
-
         item.setItemMeta(meta);
         return item;
     }
 
+    /** Магазинный вариант дамагера — с ценой. */
     public ItemStack createDamagerItem(int price) {
-        ItemStack item = new ItemStack(Material.BARREL);
+        ItemStack item = buildDamager();
         ItemMeta meta = item.getItemMeta();
+        if (meta == null) return item;
 
-        meta.displayName(Component.text("Блок дамагер", NamedTextColor.DARK_PURPLE)
-                .decoration(TextDecoration.ITALIC, false)
-                .decoration(TextDecoration.BOLD, true));
-
-        meta.lore(List.of(
-                Component.text("Автоматически атакует мобов", NamedTextColor.GRAY)
-                        .decoration(TextDecoration.ITALIC, false),
-                Component.text("Собирает монеты и опыт", NamedTextColor.GRAY)
-                        .decoration(TextDecoration.ITALIC, false),
-                Component.empty(),
-                Component.text("Цена: " + price + " HowCoins", NamedTextColor.YELLOW)
-                        .decoration(TextDecoration.ITALIC, false),
-                Component.text("▶ Кликните чтобы купить", NamedTextColor.GREEN)
-                        .decoration(TextDecoration.ITALIC, false)
-        ));
-
-        meta.setEnchantmentGlintOverride(true);
-        meta.getPersistentDataContainer().set(typeKey, PersistentDataType.STRING, "DAMAGER");
-        item.setItemMeta(meta);
+        List<Component> lore = meta.lore();
+        if (lore != null) {
+            lore.add(Component.empty());
+            lore.add(Component.text("Цена: " + price + " HowCoins", NamedTextColor.YELLOW)
+                    .decoration(TextDecoration.ITALIC, false));
+            lore.add(Component.text("▶ Кликните чтобы купить", NamedTextColor.GREEN)
+                    .decoration(TextDecoration.ITALIC, false));
+            meta.lore(lore);
+            item.setItemMeta(meta);
+        }
         return item;
     }
 
+    /** Предмет для инвентаря — без цены. */
     public ItemStack createDamagerClean() {
+        return buildDamager();
+    }
+
+    private ItemStack buildDamager() {
         ItemStack item = new ItemStack(Material.BARREL);
         ItemMeta meta = item.getItemMeta();
 
@@ -190,7 +178,7 @@ public class ItemManager {
                 .decoration(TextDecoration.BOLD, true));
 
         meta.lore(List.of(
-                Component.text("Наносит урон радиусом 2 блока", NamedTextColor.GRAY)
+                Component.text("Наносит урон 2 на 2 блока", NamedTextColor.GRAY)
                         .decoration(TextDecoration.ITALIC, false)
         ));
 
@@ -200,7 +188,7 @@ public class ItemManager {
         return item;
     }
 
-    /** Предмет для магазина — с ценой. */
+    /** Магазинный вариант прогрузчика — с ценой. */
     public ItemStack createChunkLoaderItem(boolean is3x3, int price) {
         ItemStack item = buildChunkLoader(is3x3);
         ItemMeta meta = item.getItemMeta();
@@ -234,9 +222,7 @@ public class ItemManager {
                 .decoration(TextDecoration.BOLD, true));
 
         meta.lore(List.of(
-                Component.text(is3x3 ? "Держит 9 чанков загруженными" : "Держит 1 чанк загруженным",
-                        NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false),
-                Component.text("Спавнеры, фермы и редстоун работают", NamedTextColor.GRAY)
+                Component.text(is3x3 ? "Прогружает чанки" : "Прогружает чанк", NamedTextColor.GRAY)
                         .decoration(TextDecoration.ITALIC, false)
         ));
 
