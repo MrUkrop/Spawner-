@@ -5,10 +5,10 @@ api-version: '1.21'
 author: You
 depend: [PlayerPoints]
 commands:
-  spawnershop:
-    description: Открыть магазин спавнеров
-    usage: /spawnershop
-    aliases: [sshop, spshop]
+  shop:
+    description: Открыть донат-магазин
+    usage: /shop
+    aliases: [sshop, spshop, spawnershop, donate]
     permission: spawnershop.use
 permissions:
   spawnershop.use:
