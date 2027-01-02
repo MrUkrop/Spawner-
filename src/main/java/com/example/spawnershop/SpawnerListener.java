@@ -110,8 +110,8 @@ public class SpawnerListener implements Listener {
 
         int reward = min + (int) (Math.random() * (max - min + 1));
 
-        plugin.getPointsAPI().give(killer.getUniqueId(), reward);
-        killer.sendMessage(Component.text("+" + reward + " HowCoins за убийство моба со спавнера", NamedTextColor.GOLD));
+        plugin.getEconomy().depositPlayer(killer, reward);
+        killer.sendMessage(Component.text("+" + reward + " монет за убийство моба со спавнера", NamedTextColor.GOLD));
     }
 
     @EventHandler
