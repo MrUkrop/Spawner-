@@ -3,7 +3,7 @@ version: 1.0.0
 main: com.example.spawnershop.SpawnerShopPlugin
 api-version: '1.21'
 author: You
-depend: [PlayerPoints]
+depend: [Vault, PlayerPoints]
 commands:
   shop:
     description: Открыть донат-магазин
